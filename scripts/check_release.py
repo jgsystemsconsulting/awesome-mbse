@@ -257,6 +257,174 @@ if html is not None:
     if section_ids != list(LANDING_NAV):
         fails.append(f"landing section ids != expected: {section_ids}")
 
+# Section landings. One registration list. Missing file or missing element fails closed.
+SECTION_LANDINGS = (
+    ("magic-grid", "Magic Grid & Cameo / CATIA Magic", "magic-grid", "curated"),
+    ("model-gallery", "Model Gallery", "gallery", "table"),
+    ("sysml-mbse", "Broader SysML / MBSE Context", "ecosystem", "curated"),
+    ("list-family", "List family", "family", "family-table"),
+)
+HUB_URL = "https://jgsystemsconsulting.github.io/awesome-mbse/"
+CARD_URL = "https://jgsystemsconsulting.github.io/awesome-mbse/social-card.png"
+REPO_README = "https://github.com/jgsystemsconsulting/awesome-mbse/blob/main/README.md"
+DATE_RX = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def page_chip(page_html, name, label):
+    hits = re.findall(rf"<dt>{re.escape(name)}</dt>\s*<dd>([^<]*)</dd>", page_html)
+    if len(hits) != 1:
+        fails.append(f"{label} chip missing or ambiguous: {name}")
+        return None
+    return hits[0].strip()
+
+
+def masthead_value(page_html, label_text):
+    hits = re.findall(
+        rf"{re.escape(label_text)}:\s*<b>([^<]*)</b>", page_html
+    )
+    if label_text == "REV":
+        hits = re.findall(r"REV\s*<b>([^<]*)</b>", page_html)
+    if len(hits) != 1:
+        return None
+    return hits[0].strip()
+
+
+def section_body(readme_text, heading):
+    """Lines under one ## heading, fences excluded, until the next ## heading."""
+    lines = []
+    current = None
+    in_fence = False
+    for raw in readme_text.splitlines():
+        line = raw.strip()
+        if line.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if line.startswith("## ") and not line.startswith("###"):
+            current = line[3:].strip()
+            continue
+        if current == heading:
+            lines.append(line)
+    return lines
+
+
+def section_count(readme_text, heading, kind):
+    body = section_body(readme_text, heading)
+    if kind == "curated":
+        n = 0
+        for line in body:
+            if line and re.match(r"^[-*] \[", line):
+                probe = "- " + line[2:] if line.startswith("* ") else line
+                if ENTRY_RX.match(probe):
+                    n += 1
+                else:
+                    fails.append(f"curated entry malformed in {heading}: {line[:60]}")
+        return n
+    if kind in ("table", "family-table"):
+        n = 0
+        for line in body:
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if not cells or re.match(r"^:?-+:?$", cells[0]):
+                continue
+            if re.search(r"\[[^\]]+\]\([^)]+\)", cells[0]):
+                n += 1
+        return n
+    fails.append(f"unknown count_kind: {kind}")
+    return None
+
+
+if html is not None and readme is not None:
+    hub_version = page_chip(html, "version", "hub")
+    hub_sweep = page_chip(html, "sweep", "hub")
+    hub_class = masthead_value(html, "CLASSIFICATION")
+    hub_licence = masthead_value(html, "LICENCE")
+    hub_doc = masthead_value(html, "DOC-ID")
+    hub_rev = masthead_value(html, "REV")
+    for slug, heading, anchor, kind in SECTION_LANDINGS:
+        path = pathlib.Path("docs") / slug / "index.html"
+        page = read_source(str(path))
+        if page is None:
+            fails.append(f"section landing missing: {path}")
+            continue
+        label = f"landing {slug}"
+        if HEADER_SENTINEL not in page[:400]:
+            fails.append(f"{label} copyright sentinel missing")
+        if "SPDX-License-Identifier: CC0-1.0" not in page[:400]:
+            fails.append(f"{label} SPDX missing")
+        if len(re.findall(r"<title>", page)) != 1:
+            fails.append(f"{label} title missing or ambiguous")
+        canonicals = re.findall(r'<link rel="canonical" href="([^"]+)"', page)
+        og_urls = re.findall(r'<meta property="og:url" content="([^"]+)"', page)
+        want = f"{HUB_URL}{slug}/"
+        if canonicals != [want]:
+            fails.append(f"{label} canonical != {want}: {canonicals}")
+        if og_urls != [want]:
+            fails.append(f"{label} og:url != {want}: {og_urls}")
+        og_images = re.findall(r'<meta property="og:image" content="([^"]+)"', page)
+        tw_images = re.findall(r'<meta name="twitter:image" content="([^"]+)"', page)
+        if og_images != [CARD_URL]:
+            fails.append(f"{label} og:image != hub card: {og_images}")
+        if tw_images != [CARD_URL]:
+            fails.append(f"{label} twitter:image != hub card: {tw_images}")
+        for meta_tag in ("og:title", "og:description", "twitter:title", "twitter:description"):
+            if len(re.findall(rf'<meta (?:property|name)="{meta_tag}" content="[^"]+"', page)) != 1:
+                fails.append(f"{label} {meta_tag} missing or duplicated")
+        if page_chip(page, "version", label) != hub_version:
+            fails.append(f"{label} version chip != hub")
+        if page_chip(page, "sweep", label) != hub_sweep:
+            fails.append(f"{label} sweep chip != hub")
+        if masthead_value(page, "CLASSIFICATION") != hub_class:
+            fails.append(f"{label} CLASSIFICATION != hub")
+        if masthead_value(page, "LICENCE") != hub_licence:
+            fails.append(f"{label} LICENCE != hub")
+        if masthead_value(page, "DOC-ID") != hub_doc:
+            fails.append(f"{label} DOC-ID != hub")
+        if masthead_value(page, "REV") != hub_rev:
+            fails.append(f"{label} REV != hub")
+        got = page_chip(page, "entries", label)
+        expect = section_count(readme, heading, kind)
+        if got is None or expect is None or not re.fullmatch(r"[0-9]+", got) or int(got) != expect:
+            fails.append(f"{label} entries chip {got} != {kind} count {expect} under {heading}")
+        readme_link = f"{REPO_README}#{github_slug(heading)}"
+        hub_link = f"../index.html#{anchor}"
+        if readme_link not in page:
+            fails.append(f"{label} missing README link {readme_link}")
+        if hub_link not in page:
+            fails.append(f"{label} missing hub link {hub_link}")
+        for href in re.findall(r'<a [^>]*href="(https://[^"]+)"', page):
+            if href == readme_link or href.split("#")[0] == REPO_README:
+                continue
+            if href.rstrip("/") == HUB_URL.rstrip("/"):
+                continue
+            if href in readme:
+                continue
+            # Site assets and licence links that are not highlights.
+            if href.startswith(HUB_URL) or "blob/main/LICENSE" in href:
+                continue
+            if "labs.jgsystemsconsulting.com" in href:
+                continue
+            fails.append(f"{label} highlight URL not in README: {href}")
+        if f'href="{slug}/"' not in html:
+            fails.append(f"hub missing section-page link href=\"{slug}/\"")
+
+    sitemap_path = pathlib.Path("docs/sitemap.xml")
+    sitemap = read_source(str(sitemap_path))
+    if sitemap is None:
+        fails.append("sitemap missing: docs/sitemap.xml")
+    else:
+        locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+        want_locs = {HUB_URL} | {f"{HUB_URL}{slug}/" for slug, _, _, _ in SECTION_LANDINGS}
+        if set(locs) != want_locs or len(locs) != len(want_locs):
+            fails.append(f"sitemap locs != registered pages: {locs}")
+        for lastmod in re.findall(r"<lastmod>([^<]+)</lastmod>", sitemap):
+            if not DATE_RX.fullmatch(lastmod.strip()):
+                fails.append(f"sitemap lastmod not YYYY-MM-DD: {lastmod}")
+        if len(re.findall(r"<lastmod>", sitemap)) != len(locs):
+            fails.append("sitemap lastmod count != loc count")
+
 if scanned < 1:
     fails.append("SCAN_GLOBS matched zero files")
 
