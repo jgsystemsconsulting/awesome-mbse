@@ -17,3 +17,5 @@ https://www\.researchgate\.net/
 issues/new/choose
 # JPL MDS returns 403 to automated clients (2026-09)
 https://mds\.jpl\.nasa\.gov/
+# KTU ePubl PDF host rejects HEAD/bot clients (405/503); GET returns 200 application/pdf (verified 2026-12-15)
+https://epubl\.ktu\.edu/

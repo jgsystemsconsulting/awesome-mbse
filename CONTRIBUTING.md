@@ -1,7 +1,7 @@
 # Contributing
 
 
-**Lint is mandatory.** awesome-lint on README.md must pass on every push/PR to main. See [docs/MATURITY.md](docs/MATURITY.md).
+**Lint is mandatory.** awesome-lint on README.md must pass on every push/PR to main.
 
 Thanks for helping keep this the best-curated MBSE / SysML index anywhere — with the
 deepest Magic Grid / Cameo coverage around. Read this before opening a PR — the CI gates

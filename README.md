@@ -4,7 +4,7 @@
 
 > Model-based systems engineering: SysML, methods, tools, openable models, and Magic Grid practice.
 
-![Last full sweep: 2026-09](https://img.shields.io/badge/last%20full%20sweep-2026--09-brightgreen)
+![Last full sweep: 2026-12](https://img.shields.io/badge/last%20full%20sweep-2026--12-brightgreen)
 
 Built for the **practitioner hunting a real, openable model to learn from or copy**, and
 for anyone who wants one trustworthy starting point for SysML/MBSE. Every link is
@@ -181,7 +181,7 @@ the **tools** to run it, and **reusable libraries** to build from.
 - [OMG SysML Specification](https://www.omg.org/spec/SysML/) - Canonical OMG SysML spec page; now defaults to v2.0 (2025), with v1.7 the final v1 release `SysML-general` `spec` (2025).
 - [OMG SysML v1.7](https://www.omg.org/spec/SysML/1.7/) - The final SysML v1 release; the general-purpose v1 MBSE modeling language `SysMLv1` `spec` (2024).
 - [Systems-Modeling/SysML-v2-Release](https://github.com/Systems-Modeling/SysML-v2-Release) - Start here for SysML v2: living release train (latest tag 2026-08) with spec, training, examples, libraries `SysMLv2` `spec` (2026).
-- [INCOSE Systems Engineering Handbook, 5th Edition](https://www.wiley.com/en-us/INCOSE+Systems+Engineering+Handbook%3A+A+Guide+for+System+Life+Cycle+Processes+and+Activities%2C+5th+Edition-p-9781119814290) - INCOSE SE Handbook v5.0 (2023), Wiley 5th ed; practitioner reference for SE life-cycle processes aligned to ISO/IEC/IEEE 15288 `SysML-general` `standard` `paid` (2023).
+- [INCOSE Systems Engineering Handbook, 5th Edition](https://www.wiley.com/en-us/shop/general-introductory-electrical-electronics-engineering/incose-systems-engineering-handbook-5th-edition-p-9781119814290) - INCOSE SE Handbook v5.0 (2023), Wiley 5th ed; practitioner reference for SE life-cycle processes aligned to ISO 15288 `SysML-general` `standard` `paid` (2023).
 - [OMG KerML Specification](https://www.omg.org/spec/KerML/) - The Kernel Modeling Language spec - the formal semantic foundation underlying SysML v2 `SysMLv2` `spec` (2025).
 - [OMG Systems Modeling API & Services](https://www.omg.org/spec/SystemsModelingAPI/) - OMG spec defining platform-independent REST/SOAP/Java APIs for KerML and SysML v2 models `SysMLv2` `spec` (2025).
 - [OMG SysML v2.0 Specification](https://www.omg.org/spec/SysML/2.0/) - The dedicated landing page for the SysML v2.0 language release `SysMLv2` `spec` (2025).
@@ -194,14 +194,12 @@ Cross-tool MBSE methods - the "how to model", not the language itself.
 > Capella and Arcadia-specific resources live in the family spoke awesome-capella.
 
 - [Survey of MBSE Methodologies (Estefan, INCOSE/OMG)](https://www.omg.org/sysml/MBSE_Methodology_Survey_RevB.pdf) - The standard comparative reference: OOSEM, Harmony-SE, RUP-SE, Vitech, JPL State Analysis, OPM side by side `SysML-general` `paper` (2008).
-- [OMG MBSE Wiki - Methodology Directory](https://www.omgwiki.org/MBSE/doku.php?id=mbse:methodology) - Master index of MBSE methodologies (OOSEM, SYSMOD, Harmony, Arcadia, and more) `SysML-general` `blog` (2024).
-- [OOSEM (OMG MBSE Wiki)](https://www.omgwiki.org/MBSE/doku.php?id=mbse:incoseoosem) - Vendor-neutral reference for the Object-Oriented Systems Engineering Method `SysML-general` `blog` (2023).
 - [SYSMOD (Tim Weilkiens)](https://mbse4u.com/sysmod/) - Canonical page for the SYSMOD method toolbox: roles, activities, products, and SysML integration `SysML-general` `blog` (2022).
 - [Harmony aMBSE Deskbook (IBM)](https://jazz.net/library-content/wp-content/uploads/2020/11/Harmony-aMBSE-Deskbook-Version-1.pdf) - The full IBM Harmony agile-MBSE method deskbook, freely available `SysMLv1` `Rhapsody` `book` (2020).
 - [FAS Method](https://fas-method.org/) - Official site for Functional Architectures for Systems (Lamm & Weilkiens), with open publications and plugins `SysML-general` `blog` (2024).
 - [JPL State Analysis](https://mds.jpl.nasa.gov/public/sa/) - NASA/JPL's primary state-based MBSE method for control-system and mission modeling `SysML-general` `blog` (2023).
 - [Object-Process Methodology (Dori, Technion)](https://esml.technion.ac.il/opm/overview/) - Authoritative overview of OPM (ISO 19450), a self-contained graphical-plus-textual modeling method `SysML-general` `blog` (2022).
-- [SpesML - Open Methodology Docs (TUM/fortiss)](https://spesml.github.io/) - Full open documentation of the SPES-based SpesML method: viewpoints, concepts, case studies, Cameo plugin `SysML-general` `Cameo` `blog` (2024).
+- [SpesML - Open Methodology Docs (TUM/fortiss)](https://spesml.github.io/index.html/) - Full open documentation of the SPES-based SpesML method: viewpoints, concepts, case studies, Cameo plugin `SysML-general` `Cameo` `blog` (2024).
 
 ### Architecture frameworks
 
@@ -236,7 +234,7 @@ components, frameworks, and standard profiles - rather than whole-system referen
 - [QUDT - Quantities, Units, Dimensions & Types](https://github.com/qudt/qudt-public-repo) - RDF/OWL vocabulary of quantities and units widely reused for units handling in MBSE models `SysML-general` `other-tool` `tool` (2024).
 - [openCAESAR Metrology Vocabularies](https://github.com/opencaesar/metrology-vocabularies) - ISO/IEC 80000 quantities-and-units plus JCGM VIM4 metrology, as importable OML libraries `SysML-general` `other-tool` `tool` (2026).
 - [GfSE SAF Cameo Profile](https://github.com/GfSE/SAF-Cameo-Profile) - System Architecture Framework profile, UAF-tracing profile, and library packaged for Cameo `SysMLv1` `Cameo` `plugin` (2026).
-- [SCRE Cameo Profiles](https://github.com/tsherburne/scre-profile) - Secure Cyber Resilient Engineering profiles for Cameo, built on RAAML and SACM (safety/assurance) `SysMLv1` `Cameo` `plugin` (2025).
+- [SCRE Cameo Profiles](https://github.com/mbse-pub/scre-profile) - Secure Cyber Resilient Engineering profiles for Cameo, built on RAAML and SACM (safety/assurance) `SysMLv1` `Cameo` `plugin` (2025).
 - [UAF for Papyrus (Adocus)](https://github.com/Adocus/UAF-for-Papyrus) - OMG Unified Architecture Framework profile plus a UAF Measurement Library for Eclipse Papyrus `SysMLv1` `Papyrus` `plugin` (2022).
 
 ### Other MBSE tools
@@ -291,4 +289,4 @@ Gallery section points at models you can open today. To cite the list, use
 
 Questions or a problem with a linked resource? Open an issue using the suggest-a-resource
 form (linked in the Contributing section above). To report a malicious or compromised link
-privately, email **support@jgsystemsconsulting.com** - see [SECURITY.md](SECURITY.md).
+privately, use the GitHub security advisory route in [SECURITY.md](SECURITY.md).
