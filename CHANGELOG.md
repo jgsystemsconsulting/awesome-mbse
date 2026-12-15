@@ -3,6 +3,29 @@
 Maintenance sweeps and notable changes. The "Last full sweep" badge in the README
 tracks the most recent dated entry here.
 
+## [1.2.0] - 2026-12-15
+
+### Fixed
+- Removed two OMG MBSE Wiki entries (Methodology Directory, OOSEM): omgwiki.org
+  origin returns persistent 522 timeouts, failing the PR link gate. Coverage
+  remains via the Estefan methodology survey, SYSMOD, and Harmony deskbook
+  entries. Curated count 87 to 85; landing entries chip updated to match.
+- README support email removed (People policy clause 3 grep in link-check-pr);
+  private reports now point to the GitHub security advisory route in
+  SECURITY.md.
+- Canonicalized three redirecting URLs: Wiley INCOSE Handbook to its /shop/
+  product URL, SCRE Cameo Profiles to mbse-pub/scre-profile, SpesML to
+  spesml.github.io/index.html. Shortened ISO/IEC/IEEE 15288 to ISO 15288.
+- Dropped dead docs/MATURITY.md link from CONTRIBUTING (file now internal).
+- Excluded epubl.ktu.edu in .lycheeignore with reason: host rejects bot HEAD
+  requests (405/503) but serves the PDF at GET 200.
+
+### Changed
+- Full sweep 2026-12: lychee over README, docs/index.html, FAMILY.md reports
+  300 links, 0 errors (18 excluded with reasons, 4 redirects remaining are
+  badge, YouTube consent, and GitHub login artefacts). Sweep badge and
+  landing sweep chip bumped to 2026-12.
+
 ## [1.1.0] - 2026-09-22
 
 ### Added

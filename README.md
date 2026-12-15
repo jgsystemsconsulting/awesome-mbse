@@ -4,7 +4,7 @@
 
 > Model-based systems engineering: SysML, methods, tools, openable models, and Magic Grid practice.
 
-![Last full sweep: 2026-09](https://img.shields.io/badge/last%20full%20sweep-2026--09-brightgreen)
+![Last full sweep: 2026-12](https://img.shields.io/badge/last%20full%20sweep-2026--12-brightgreen)
 
 Built for the **practitioner hunting a real, openable model to learn from or copy**, and
 for anyone who wants one trustworthy starting point for SysML/MBSE. Every link is
